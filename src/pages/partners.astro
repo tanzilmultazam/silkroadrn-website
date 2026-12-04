@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { partnerCountries } from '../data/site';
+---
+<Base title="Partners" description="Universities and organisations that work with Silkroad Research Network.">
+  <header class="page-head wrap">
+    <h1>Partners and supporters</h1>
+    <p class="lede">Universities and organisations that host, fund or co-organise the network's work.</p>
+  </header>
+  <section class="band band--paper">
+    <div class="wrap">
+      <PartnerLogos detailed />
+      <h2 class="countries-title">Countries in the network</h2>
+      <ul class="countries">{partnerCountries.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+  <JoinBand />
+</Base>
+<style>
+  .countries-title { font-size: var(--step-3); margin-top: 3.5rem; }
+  .countries { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .countries li { padding: 0.45rem 1rem; border-radius: 999px; background: var(--tile-light); color: var(--lapis); font-weight: 600; font-size: 0.9375rem; }
+</style>

@@ -1,0 +1,144 @@
+@import '@fontsource/alegreya/500.css';
+@import '@fontsource/alegreya/700.css';
+@import '@fontsource/alegreya/500-italic.css';
+@import '@fontsource/public-sans/400.css';
+@import '@fontsource/public-sans/600.css';
+
+/*
+  Palette: the glazed tilework of Samarkand and Bukhara —
+  lapis for structure, turquoise for action, saffron only on the route.
+*/
+:root {
+  --lapis: #16325c;
+  --lapis-deep: #0f2442;
+  --ink: #1b2230;
+  --muted: #4f5a68;
+  --tile: #1a6f76;
+  --tile-light: #d7ecec;
+  --saffron: #d9a441;
+  --stone: #f2f4f1;
+  --paper: #ffffff;
+  --line: #d3dad5;
+
+  --serif: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* 1.25 modular scale from 1rem */
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: clamp(2.441rem, 5vw, 3.815rem);
+
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  /* Google Translate injects a top offset; keep layout stable */
+  top: 0 !important;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--lapis);
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-5); letter-spacing: -0.01em; }
+h2 { font-size: var(--step-4); }
+h3 { font-size: var(--step-2); font-weight: 500; }
+
+p { margin: 0 0 1em; max-width: 68ch; text-wrap: pretty; }
+
+a { color: var(--tile); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--lapis); }
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.band { padding-block: clamp(3rem, 8vw, 6rem); }
+.band--paper { background: var(--paper); }
+.band--lapis { background: var(--lapis); color: #e8eef6; }
+.band--lapis h2, .band--lapis h3 { color: #fff; }
+.band--lapis a { color: #fff; }
+
+.section-head { margin-bottom: 2.5rem; }
+.section-head p { color: var(--muted); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--tile);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--tile);
+}
+.button:hover { background: var(--lapis); border-color: var(--lapis); color: #fff; }
+.button--ghost { background: transparent; color: var(--lapis); border-color: var(--lapis); }
+.button--ghost:hover { background: var(--lapis); color: #fff; }
+.band--lapis .button { background: var(--saffron); border-color: var(--saffron); color: var(--lapis-deep); }
+.band--lapis .button:hover { background: #fff; border-color: #fff; color: var(--lapis-deep); }
+
+.page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 3rem); }
+.page-head h1 { max-width: 20ch; }
+
+.prose p { font-size: 1.0625rem; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Hide Google Translate chrome; our own switcher replaces it */
+.skiptranslate iframe,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+#google_translate_element { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

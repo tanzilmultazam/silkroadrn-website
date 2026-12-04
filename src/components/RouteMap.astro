@@ -1,0 +1,111 @@
+---
+/**
+ * The network drawn as a route: from the secretariat in Sidoarjo
+ * to partner cities across Central Asia. Schematic map (see note below).
+ */
+import { places } from '../data/site';
+
+/*
+ * Schematic, not to scale: Central Asia is drawn enlarged so its partner
+ * cities stay legible, and Indonesia sits apart at the end of the route.
+ */
+const CA = { lon0: 61, lat0: 55, k: 26, ox: -19, oy: -5 }; // Central Asia box
+const ID = { lon0: 117.15, lat0: -0.5, k: 14, ox: 540, oy: 420 }; // Indonesia box
+const isCA = (lon: number) => lon < 100;
+const x = (lon: number) => +(isCA(lon) ? CA.ox + (lon - CA.lon0) * CA.k : ID.ox + (lon - ID.lon0) * ID.k).toFixed(1);
+const y = (lat: number, lon: number) => +(isCA(lon) ? CA.oy + (CA.lat0 - lat) * CA.k : ID.oy + (ID.lat0 - lat) * ID.k).toFixed(1);
+
+const labels: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
+  Sidoarjo: { dx: -12, dy: 5, anchor: 'end' },
+  Samarinda: { dx: 12, dy: 5, anchor: 'start' },
+  Tashkent: { dx: -10, dy: -8, anchor: 'end' },
+  Samarkand: { dx: 0, dy: 24, anchor: 'middle' },
+  Bukhara: { dx: -10, dy: 5, anchor: 'end' },
+  Dushanbe: { dx: 12, dy: 16, anchor: 'start' },
+  Bishkek: { dx: 0, dy: 22, anchor: 'middle' },
+  Almaty: { dx: 10, dy: 5, anchor: 'start' },
+  Astana: { dx: 10, dy: 5, anchor: 'start' },
+  Kokshetau: { dx: 10, dy: 5, anchor: 'start' },
+};
+
+const P = Object.fromEntries(places.map((p) => [p.name, { ...p, px: x(p.lon), py: y(p.lat, p.lon) }]));
+const pt = (n: string) => `${P[n].px} ${P[n].py}`;
+
+const route = [
+  `M ${pt('Sidoarjo')}`,
+  `L ${pt('Samarinda')}`,
+  `C 520 340, 330 470, ${pt('Dushanbe')}`,
+  `L ${pt('Bukhara')}`,
+  `L ${pt('Samarkand')}`,
+  `L ${pt('Tashkent')}`,
+  `L ${pt('Bishkek')}`,
+  `L ${pt('Almaty')}`,
+  `L ${pt('Astana')}`,
+  `L ${pt('Kokshetau')}`,
+].join(' ');
+
+const W = 600;
+const H = 560;
+---
+<figure class="route">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="route-title route-desc">
+    <title id="route-title">Where the network works</title>
+    <desc id="route-desc">
+      A route from Sidoarjo and Samarinda in Indonesia to partner cities in Uzbekistan, Tajikistan,
+      Kyrgyzstan and Kazakhstan: {places.map((p) => p.name).join(', ')}.
+    </desc>
+
+    <g class="regions" aria-hidden="true">
+      <text x="30" y="500">Central Asia</text>
+      <text x="590" y="552" text-anchor="end">Indonesia</text>
+    </g>
+
+    <path class="trail" d={route} pathLength="1" />
+
+    <g class="places notranslate">
+      {places.map((p) => {
+        const l = labels[p.name];
+        return (
+          <g class={p.home ? 'place home' : 'place'}>
+            <circle cx={P[p.name].px} cy={P[p.name].py} r={p.home ? 8 : 5.5} />
+            {p.home && <circle class="halo" cx={P[p.name].px} cy={P[p.name].py} r="14" />}
+            <text x={P[p.name].px + l.dx} y={P[p.name].py + l.dy} text-anchor={l.anchor}>{p.name}</text>
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+  <figcaption>From the secretariat in Sidoarjo to partner universities across Central Asia.</figcaption>
+</figure>
+
+<style>
+  .route {
+    margin: 0;
+    background: var(--lapis-deep);
+    border-radius: 20px;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    color: #c9d4e3;
+  }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .regions text { fill: rgba(255, 255, 255, 0.32); font: italic 500 22px var(--serif); }
+  .trail {
+    fill: none;
+    stroke: var(--saffron);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.6s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  .place circle { fill: #fff; stroke: var(--lapis-deep); stroke-width: 2; }
+  .place.home circle { fill: var(--saffron); }
+  .place .halo { fill: none; stroke: var(--saffron); stroke-width: 1.5; opacity: 0.5; }
+  .place text { fill: #e8eef6; font: 600 15px var(--sans); paint-order: stroke; stroke: var(--lapis-deep); stroke-width: 4px; }
+  .place.home text { fill: var(--saffron); font-size: 16px; }
+  figcaption { font-size: 0.875rem; margin-top: 0.75rem; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .trail { stroke-dashoffset: 0; animation: none; }
+  }
+</style>

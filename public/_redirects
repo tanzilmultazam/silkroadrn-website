@@ -1,0 +1,8 @@
+# Old WordPress addresses -> new pages (Cloudflare Pages / Netlify format)
+/about-us/                  /about/                           301
+/university-partners/       /partners/                        301
+/person/                    /team/                            301
+/resources-for-editor/      /resources/                       301
+/resources-works/           /resources/                       301
+/academic-journal/          /partners/                        301
+/2025/07/07/scopus-camp/    /events/scopus-camp-2025/         301

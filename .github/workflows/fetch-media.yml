@@ -1,0 +1,31 @@
+name: Fetch media from old site
+
+# Copies every image listed in src/data/media.ts from the old WordPress
+# site into public/media/ and commits them. Run it once before the domain
+# is moved away from WordPress (Actions tab > this workflow > Run workflow).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-media.mjs
+      - name: Commit downloaded media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media
+          if git diff --cached --quiet; then
+            echo "No new media."
+          else
+            git commit -m "Add media copied from the old WordPress site"
+            git push
+          fi

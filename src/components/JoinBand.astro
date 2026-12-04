@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+const steps = [
+  { t: 'Contact the secretariat', b: 'Tell us about your university or journal and what you want to build.' },
+  { t: 'Sign a cooperation agreement', b: 'We agree the scope: training, joint events, publishing or exchanges.' },
+  { t: 'Run joint activities', b: 'Workshops, camps, seminars and co-authored work with network members.' },
+];
+---
+<section class="band band--lapis join" aria-labelledby="join-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="join-title">Bring your university into the network</h2>
+      <p>Partnerships start with a conversation. Most begin with a training event and grow into long-term cooperation.</p>
+      <p><a class="button" href={site.whatsapp} rel="noopener">Message us on WhatsApp</a></p>
+    </div>
+    <ol>
+      {steps.map((s) => (
+        <li><h3>{s.t}</h3><p>{s.b}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  ol { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  li { counter-increment: s; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1rem; }
+  li::before {
+    content: counter(s); grid-row: span 2;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
+    border: 1.5px solid var(--saffron); color: var(--saffron); font: 700 1.1rem var(--serif);
+  }
+  h3 { font-size: var(--step-1); margin: 0.3rem 0 0.2rem; }
+  li p { margin: 0; color: #c9d4e3; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

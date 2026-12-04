@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
+import { site, nav } from '../data/site';
+import { logoMark } from '../data/media';
+import { src } from '../lib/media';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — Indonesia and Central Asia`;
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href={src(logoMark)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#16325c" />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand notranslate" href="/" translate="no">
+          <img src={src(logoMark)} alt="" width="44" height="44" />
+          <span>Silkroad<br />Research Network</span>
+        </a>
+
+        <nav class="nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="tools">
+          <LanguageSwitch />
+          <details class="menu">
+            <summary aria-label="Open menu">Menu</summary>
+            <ul>
+              {nav.map((n) => (
+                <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+              ))}
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <p class="f-name notranslate" translate="no">{site.name}</p>
+          <p>{site.description}</p>
+        </div>
+        <div>
+          <h2 class="f-head">Secretariat</h2>
+          <address>
+            {site.address.map((l) => <>{l}<br /></>)}
+          </address>
+          <p class="f-small">{site.hours}</p>
+        </div>
+        <div>
+          <h2 class="f-head">Get in touch</h2>
+          <p><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a></p>
+          <p><a href="/contact/">Contact and partnership</a></p>
+          <ul class="f-links">
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="wrap fine">
+        <p>© {year} Silkroad Research Network. Indonesian and Russian versions are machine-translated.</p>
+      </div>
+    </footer>
+
+    <style>
+      .skip:focus {
+        position: fixed !important; top: 0.5rem; left: 0.5rem; z-index: 99;
+        width: auto; height: auto; clip: auto;
+        background: var(--paper); padding: 0.6rem 1rem;
+      }
+      .site-header {
+        background: color-mix(in srgb, var(--stone) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+        position: sticky; top: 0; z-index: 20;
+      }
+      .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
+      .brand {
+        display: flex; align-items: center; gap: 0.7rem;
+        text-decoration: none; color: var(--lapis);
+        font: 700 1.05rem/1.05 var(--serif);
+      }
+      .nav { margin-left: auto; }
+      .nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+      .nav a { color: var(--ink); text-decoration: none; font-size: 0.9375rem; padding-block: 0.4rem; }
+      .nav a:hover, .nav a[aria-current='page'] { color: var(--tile); box-shadow: inset 0 -2px 0 var(--saffron); }
+      .tools { display: flex; align-items: center; gap: 0.75rem; }
+
+      .menu { display: none; position: relative; }
+      .menu summary {
+        list-style: none; cursor: pointer; font-weight: 600; font-size: 0.9375rem;
+        color: var(--lapis); padding: 0.5rem 0.8rem; border: 1px solid var(--lapis); border-radius: 999px;
+      }
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu ul {
+        position: absolute; right: 0; top: calc(100% + 0.6rem);
+        background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+        list-style: none; margin: 0; padding: 0.5rem; min-width: 12rem;
+        box-shadow: 0 12px 32px rgba(22, 50, 92, 0.14);
+      }
+      .menu a { display: block; padding: 0.6rem 0.8rem; color: var(--ink); text-decoration: none; border-radius: 8px; }
+      .menu a:hover, .menu a[aria-current='page'] { background: var(--tile-light); color: var(--lapis); }
+
+      @media (max-width: 980px) {
+        .nav { display: none; }
+        .tools { margin-left: auto; }
+        .menu { display: block; }
+      }
+      @media (max-width: 420px) {
+        .brand span { display: none; }
+      }
+
+      .site-footer { background: var(--lapis-deep); color: #c9d4e3; padding-top: 3.5rem; font-size: 0.9375rem; }
+      .site-footer a { color: #fff; }
+      .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+      .f-name { font: 700 1.25rem var(--serif); color: #fff; }
+      .f-head { font: 600 0.9375rem var(--sans); color: var(--saffron); margin-bottom: 0.8rem; }
+      address { font-style: normal; margin-bottom: 0.8rem; }
+      .f-small { font-size: 0.875rem; opacity: 0.85; }
+      .f-links { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+      .fine { border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 2.5rem; padding-block: 1.2rem; font-size: 0.8125rem; opacity: 0.8; }
+      .fine p { margin: 0; max-width: none; }
+      @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+    </style>
+  </body>
+</html>

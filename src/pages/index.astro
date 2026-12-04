@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import RouteMap from '../components/RouteMap.astro';
+import EventCard from '../components/EventCard.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { programs, partnerCountries } from '../data/site';
+import { sortedEvents } from '../data/events';
+---
+<Base>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Research partnerships from Java to the heart of Central Asia</h1>
+      <p class="lede">
+        Silkroad Research Network connects universities, journal editors and researchers in Indonesia
+        and Central Asia. We train, publish and organise events together, so that research from the
+        region reaches international journals.
+      </p>
+      <p class="actions">
+        <a class="button" href="/contact/">Become a partner</a>
+        <a class="button button--ghost" href="/programs/">See what we do</a>
+      </p>
+      <p class="reach">Partners and members in {partnerCountries.length} countries, coordinated from the library of Universitas Muhammadiyah Sidoarjo.</p>
+    </div>
+    <RouteMap />
+  </section>
+
+  <section class="band band--paper" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="what-title">What the network does</h2>
+        <p class="lede">Practical support for people who write, edit and publish research.</p>
+      </div>
+      <dl class="programs">
+        {programs.map((p) => (
+          <div><dt>{p.title}</dt><dd>{p.body}</dd></div>
+        ))}
+      </dl>
+      <p><a href="/programs/">Read more about our programs</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2 id="events-title">Recent work</h2>
+        <a href="/events/">All events</a>
+      </div>
+      <div class="events">
+        {sortedEvents.slice(0, 2).map((e) => <EventCard event={e} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-title">The people behind it</h2>
+        <p class="lede">Founders and coordinators in Indonesia and Uzbekistan.</p>
+      </div>
+      <TeamGrid />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="partners-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2 id="partners-title">Partners and supporters</h2>
+        <a href="/partners/">All partners</a>
+      </div>
+      <PartnerLogos />
+    </div>
+  </section>
+
+  <JoinBand />
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 7vw, 5.5rem);
+  }
+  .hero h1 { max-width: 16ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 2rem 1.5rem; }
+  .reach { font-size: 0.9375rem; color: var(--muted); border-left: 3px solid var(--saffron); padding-left: 0.9rem; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+  .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 3rem; margin: 0 0 2rem; }
+  .programs > div { border-top: 1px solid var(--line); padding-block: 1.25rem 1.5rem; }
+  dt { font: 700 var(--step-1)/1.25 var(--serif); color: var(--lapis); margin-bottom: 0.4rem; }
+  dd { margin: 0; color: var(--muted); }
+
+  .split { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .split h2 { margin: 0; }
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 3rem; }
+</style>

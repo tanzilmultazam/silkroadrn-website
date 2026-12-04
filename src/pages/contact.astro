@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="Contact the Silkroad Research Network secretariat in Sidoarjo, Indonesia.">
+  <header class="page-head wrap">
+    <h1>Contact</h1>
+    <p class="lede">For partnerships, training requests or membership, message the secretariat. We reply on working days.</p>
+  </header>
+  <section class="band band--paper">
+    <div class="wrap cols">
+      <div>
+        <h2>Message us</h2>
+        <p>WhatsApp is the fastest way to reach the team.</p>
+        <p><a class="button" href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a></p>
+      </div>
+      <div>
+        <h2>Secretariat</h2>
+        <address>{site.address.map((l) => <>{l}<br /></>)}</address>
+        <p>{site.hours}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  h2 { font-size: var(--step-3); }
+  address { font-style: normal; font-size: 1.0625rem; margin-bottom: 1rem; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,30 @@
+---
+import { team } from '../data/site';
+import { src } from '../lib/media';
+---
+<ul class="team">
+  {team.map((p) => (
+    <li>
+      <div class="photo"><img src={src(p.photo)} alt={p.photo.alt} loading="lazy" width="320" height="320" /></div>
+      <h3 class="notranslate" translate="no">{p.name}</h3>
+      <p class="role">{p.role}</p>
+      <p class="country">{p.country}</p>
+      <p class="links">
+        {p.links.map((l) => <a href={l.href} rel="noopener" target="_blank">{l.label}</a>)}
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .team { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2.5rem 2rem; }
+  .photo {
+    aspect-ratio: 1; border-radius: 50%; overflow: hidden; width: 9.5rem; margin-bottom: 1.1rem;
+    background: var(--tile-light); border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--line);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.2rem; }
+  .role { margin: 0; font-weight: 600; }
+  .country { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.9375rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.9375rem; margin: 0; }
+</style>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { partnerCountries } from '../data/site';
+---
+<Base title="About" description="Who we are: a research network hosted by the library of Universitas Muhammadiyah Sidoarjo with Relawan Jurnal Indonesia.">
+  <header class="page-head wrap">
+    <h1>About the network</h1>
+    <p class="lede">A cooperation between the library of Universitas Muhammadiyah Sidoarjo and Relawan Jurnal Indonesia, built to support research collaboration along the Silk Road.</p>
+  </header>
+  <section class="band band--paper">
+    <div class="wrap two prose">
+      <div>
+        <h2>Why it exists</h2>
+        <p>Universities in Indonesia and Central Asia face similar challenges: young journals working toward international indexing, researchers who need support to publish in reputable venues, and few channels for working with colleagues across the region.</p>
+        <p>Silkroad Research Network brings these institutions together. The library of Universitas Muhammadiyah Sidoarjo hosts and funds the secretariat; Relawan Jurnal Indonesia, a national community of journal managers, contributes trainers and editorial expertise.</p>
+      </div>
+      <div>
+        <h2>How we work</h2>
+        <p>We run training on manuscript writing and journal editing, help researchers prepare work for international publication, co-organise conferences and seminars, and recognise strong research output through rankings and awards.</p>
+        <p>Members and partners currently come from {partnerCountries.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+  <JoinBand />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .two h2 { font-size: var(--step-3); }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>

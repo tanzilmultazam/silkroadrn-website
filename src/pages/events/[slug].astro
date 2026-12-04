@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import { events } from '../../data/events';
+import { src } from '../../lib/media';
+
+export function getStaticPaths() {
+  return events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+---
+<Base title={event.title} description={event.summary}>
+  <article>
+    <header class="page-head wrap">
+      <p class="meta"><a href="/events/">Events</a> / <time datetime={event.date}>{event.dateLabel}</time>, {event.place}</p>
+      <h1>{event.title}</h1>
+      <p class="lede">{event.summary}</p>
+    </header>
+
+    <div class="wrap">
+      <img class="cover" src={src(event.cover)} alt={event.cover.alt} width="1024" height="682" />
+    </div>
+
+    <section class="band">
+      <div class="wrap body">
+        <div class="prose">{event.body.map((p) => <p>{p}</p>)}</div>
+        {event.facts && (
+          <dl class="facts">
+            {event.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+          </dl>
+        )}
+      </div>
+    </section>
+
+    {event.people && (
+      <section class="band band--paper">
+        <div class="wrap">
+          <h2>Speakers</h2>
+          <ul class="people">
+            {event.people.map((p) => <li><strong class="notranslate" translate="no">{p.name}</strong><span>{p.detail}</span></li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {event.videos && (
+      <section class="band">
+        <div class="wrap">
+          <h2>Videos</h2>
+          <div class="videos">
+            {event.videos.map((v) => (
+              <figure><video controls preload="none" src={v.src}></video><figcaption>{v.caption}</figcaption></figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="band band--paper">
+      <div class="wrap">
+        <h2>Photos</h2>
+        <ul class="photos">
+          {event.photos.map((ph) => (
+            <li><a href={src(ph)}><img src={src(ph)} alt={ph.alt} loading="lazy" width="1024" height="682" /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>
+<style>
+  .meta { color: var(--tile); font-weight: 600; font-size: 0.9375rem; }
+  .cover { width: 100%; max-height: 34rem; object-fit: cover; border-radius: 18px; }
+  .body { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: start; }
+  .prose p { font-size: 1.0625rem; }
+  .facts { margin: 0; background: var(--paper); border-radius: 14px; padding: 1.5rem; border: 1px solid var(--line); }
+  .facts div + div { margin-top: 1rem; }
+  .facts dt { font-weight: 600; color: var(--lapis); font-size: 0.875rem; }
+  .facts dd { margin: 0; }
+  .people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0 2rem; }
+  .people li { display: grid; padding-block: 0.9rem; border-top: 1px solid var(--line); }
+  .people strong { color: var(--lapis); }
+  .people span { color: var(--muted); font-size: 0.9375rem; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .videos figure { margin: 0; }
+  .videos video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9 / 16; max-height: 30rem; }
+  .videos figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; }
+  .photos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.75rem; }
+  .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+  @media (max-width: 760px) { .body { grid-template-columns: 1fr; } }
+</style>

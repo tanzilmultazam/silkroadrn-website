@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { resources } from '../data/site';
+---
+<Base title="Resources" description="Recorded webinars for journal editors and researchers.">
+  <header class="page-head wrap">
+    <h1>Resources</h1>
+    <p class="lede">Recorded webinars from the network, free to watch. Recordings without a video here are available on request.</p>
+  </header>
+
+  <section class="band band--paper" aria-labelledby="ed">
+    <div class="wrap">
+      <h2 id="ed">For journal editors</h2>
+      <div class="videos">
+        {resources.editors.map((r) => (
+          <article>
+            <div class="frame">
+              <iframe src={`https://www.youtube-nocookie.com/embed/${r.youtube}`} title={r.title} loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <h3>{r.title}</h3>
+            <p class="by notranslate" translate="no">{r.speaker}</p>
+            <p>{r.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="re">
+    <div class="wrap">
+      <h2 id="re">For researchers</h2>
+      <ul class="list">
+        {resources.researchers.map((r) => (
+          <li><h3>{r.title}</h3><p class="by notranslate" translate="no">{r.speaker}</p><p>{r.body}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2.5rem; }
+  .frame { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--lapis-deep); margin-bottom: 1rem; }
+  .frame iframe { width: 100%; height: 100%; border: 0; }
+  h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.2rem; }
+  .by { color: var(--tile); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.4rem; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 3rem; }
+  .list li { border-top: 1px solid var(--line); padding-block: 1.25rem; }
+  .list p:last-child { color: var(--muted); margin: 0; }
+</style>

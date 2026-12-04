@@ -1,0 +1,17 @@
+{
+  "name": "silkroadrn-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-media": "node scripts/fetch-media.mjs"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/public-sans": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

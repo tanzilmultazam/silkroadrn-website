@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { programs } from '../data/site';
+---
+<Base title="Programs" description="Training, publishing support, joint conferences, research recognition and open learning resources.">
+  <header class="page-head wrap">
+    <h1>Programs</h1>
+    <p class="lede">Five ways the network supports researchers, editors and institutions.</p>
+  </header>
+  <section class="band band--paper">
+    <div class="wrap">
+      <dl class="list">
+        {programs.map((p) => (<div><dt>{p.title}</dt><dd>{p.body}</dd></div>))}
+      </dl>
+      <p class="more">See them in practice in our <a href="/events/">events</a>, or browse the <a href="/resources/">recorded webinars</a>.</p>
+    </div>
+  </section>
+  <JoinBand />
+</Base>
+<style>
+  .list { margin: 0; }
+  .list > div { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 2rem; border-top: 1px solid var(--line); padding-block: 1.75rem; }
+  dt { font: 700 var(--step-2)/1.2 var(--serif); color: var(--lapis); }
+  dd { margin: 0; font-size: 1.0625rem; color: var(--muted); max-width: 60ch; }
+  .more { margin-top: 2rem; }
+  @media (max-width: 760px) { .list > div { grid-template-columns: 1fr; gap: 0.5rem; } }
+</style>
