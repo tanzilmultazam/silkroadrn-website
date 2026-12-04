@@ -34,8 +34,7 @@ const year = new Date().getFullYear();
     <header class="site-header">
       <div class="wrap bar">
         <a class="brand notranslate" href="/" translate="no">
-          <img src={src(logoMark)} alt="" width="44" height="44" />
-          <span>Silkroad<br />Research Network</span>
+          <img src={src(logoMark)} alt="Silkroad Research Network — home" width="562" height="237" />
         </a>
 
         <nav class="nav" aria-label="Main">
@@ -105,11 +104,8 @@ const year = new Date().getFullYear();
         position: sticky; top: 0; z-index: 20;
       }
       .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
-      .brand {
-        display: flex; align-items: center; gap: 0.7rem;
-        text-decoration: none; color: var(--lapis);
-        font: 700 1.05rem/1.05 var(--serif);
-      }
+      .brand { display: flex; align-items: center; flex: none; }
+      .brand img { height: 52px; width: auto; }
       .nav { margin-left: auto; }
       .nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
       .nav a { color: var(--ink); text-decoration: none; font-size: 0.9375rem; padding-block: 0.4rem; }
@@ -137,7 +133,7 @@ const year = new Date().getFullYear();
         .menu { display: block; }
       }
       @media (max-width: 420px) {
-        .brand span { display: none; }
+        .brand img { height: 40px; }
       }
 
       .site-footer { background: var(--lapis-deep); color: #c9d4e3; padding-top: 3.5rem; font-size: 0.9375rem; }
