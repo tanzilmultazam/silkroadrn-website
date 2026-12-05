@@ -4,19 +4,19 @@ import JoinBand from '../components/JoinBand.astro';
 
 const journey = [
   { place: 'Rukhabad, Samarkand', note: 'Resting place of Shaykh Burhan al-Din Sagarji, the Sufi teacher whom Samarkand historians identify as his great-grandfather. Timur raised the mausoleum over his grave in 1380.' },
-  { place: 'Champa', note: 'Javanese tradition says he married a princess of Champa, on the coast of present-day Vietnam, and raised two sons there: Ali Murtadho and Ali Rahmatullah.' },
-  { place: 'Gesik, Tuban', note: 'The family landed east of Tuban, then an international port of Majapahit. He fell ill and was buried at Gesikharjo, on the shore of the Java Sea.' },
+  { place: 'Champa', note: 'Javanese tradition says he married Dewi Chandrawulan, a princess of Champa on the coast of present-day Vietnam. Their sons were Ali Rahmatullah and Ali Murtadho.' },
+  { place: 'Palembang', note: 'Before Java he stayed a long time in Sumatra; in Palembang, tradition says, he brought Arya Damar to Islam.' },
+  { place: 'Gesik, Tuban', note: 'The family landed east of Tuban, then an international port of Majapahit. He died there and was buried at Gesikharjo, on the shore of the Java Sea, where he is remembered as an elder of the Wali Songo.' },
   { place: 'Ampel, Surabaya', note: 'His son Ali Rahmatullah became Sunan Ampel and founded the Ampel Denta school, which trained the next generation of Java’s teachers.' },
   { place: 'Sidoarjo', note: 'Today the network’s secretariat stands less than an hour’s drive from Ampel, at the library of Universitas Muhammadiyah Sidoarjo.' },
 ];
 
-const virtues = [
-  { jv: 'Sabar', en: 'Patience', how: 'Research, review and indexing take years. We build partnerships for the long road, not for one event.' },
-  { jv: 'Neriman', en: 'Acceptance', how: 'Every university joins from where it is: a new journal, a first workshop, a first co-authored paper.' },
-  { jv: 'Ngalah', en: 'Yielding', how: 'Credit is shared fairly. Partners are co-authors and co-organisers, never only an audience.' },
-  { jv: 'Loman', en: 'Generosity', how: 'Knowledge is given freely: open webinars, open materials, and a preference for open access publishing.' },
-  { jv: 'Akas', en: 'Firmness', how: 'We hold the line on research integrity and steer authors away from predatory journals and shortcuts.' },
-  { jv: 'Temen', en: 'Earnestness', how: 'What is signed in an agreement is carried out: training delivered, events held, papers finished.' },
+const books = [
+  { title: 'Sahih al-Bukhari', author: 'Imam al-Bukhari', city: 'Bukhara', note: 'The most trusted hadith collection, read in pesantren through chains of teachers that pass through KH Hasyim Asy’ari.' },
+  { title: 'Sunan al-Tirmidhi', author: 'Imam al-Tirmidhi', city: 'Termez', note: 'One of the six canonical hadith collections, a standard text in advanced pesantren study.' },
+  { title: 'Aqidat al-Usul', author: 'Abu al-Layth as-Samarqandi', city: 'Samarkand', note: 'A short creed known in Java and Madura as “Enem Bis”, long used to teach the basics of belief.' },
+  { title: 'Tanbih al-Ghafilin', author: 'Abu al-Layth as-Samarqandi', city: 'Samarkand', note: 'A popular book of Sufi ethics, widely read in pesantren.' },
+  { title: 'Qatr al-Ghayth', author: 'Nawawi al-Bantani', city: 'Banten', note: 'A Javanese scholar’s commentary on the questions of Abu al-Layth: Samarkand answered from Banten.' },
 ];
 
 const sources = [
@@ -37,11 +37,11 @@ const sources = [
     href: 'https://fr.unesco.org/silkroad/node/11083',
   },
   {
-    text: 'NU Online (2013, 31 August). Makam Asmoro Qondi di Gesikharjo.',
-    href: 'https://www.nu.or.id/daerah/makam-asmoro-qondi-di-gesikharjo-Xyk7I',
+    text: 'Zionis, R. M. (2021, 20 August). Jejak ulama Uzbekistan di Nusantara. Pesantren ID.',
+    href: 'https://pesantren.id/jejak-ulama-uzbekistan-di-nusantara',
   },
   {
-    text: 'detikJatim (2023). Sosok Syekh Asmoroqondi, bapak dan kakek dari tiga Wali Songo.',
+    text: 'detikJatim (2024, 30 March). Sosok Syekh Asmoroqondi, bapak dan kakek dari tiga Wali Songo.',
     href: 'https://www.detik.com/jatim/budaya/d-7268687/sosok-syekh-asmoroqondi-bapak-dan-kakek-dari-tiga-wali-songo',
   },
 ];
@@ -140,20 +140,25 @@ const sources = [
   <section class="band band--paper" aria-labelledby="v-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="v-title">Six words at Gesikharjo</h2>
+        <h2 id="v-title">Still read in Java today</h2>
         <p class="lede">
-          Six Javanese virtues are written at the tomb complex of Syekh Ibrahim Asmarakandi in Gesikharjo,
-          Tuban. We take them as the manners of the network.
+          The connection did not end with one family. To this day, students in Javanese and Madurese pesantren
+          read books written in Bukhara, Termez and Samarkand.
         </p>
       </div>
-      <dl class="virtues">
-        {virtues.map((v) => (
-          <div>
-            <dt><span class="jv notranslate" translate="no">{v.jv}</span><span class="en">{v.en}</span></dt>
-            <dd>{v.how}</dd>
-          </div>
+      <ul class="books">
+        {books.map((b) => (
+          <li>
+            <h3 class="notranslate" translate="no">{b.title}</h3>
+            <p class="who"><span class="notranslate" translate="no">{b.author}</span>, {b.city}</p>
+            <p>{b.note}</p>
+          </li>
         ))}
-      </dl>
+      </ul>
+      <p class="books-end">
+        A network of scholars between Central Asia and Indonesia is not a new idea. It is an old library that
+        is still open, waiting for new readers and new authors.
+      </p>
     </div>
   </section>
 
@@ -172,6 +177,7 @@ const sources = [
           which connects him to Shaykh Burhan al-Din Sagarji, also names him Malik Ibrahim as-Samarqandi
           and links him with Shaykh Jumadil Kubro and Maulana Ishaq, the family line usually associated
           with Gresik. The two traditions, Javanese and Samarkandi, have not yet been studied side by side.
+          Indonesian writers such as Rijal Mumazziq Zionis caution against confusing him with Maulana Malik Ibrahim of Gresik, who died in 1419, and note that one chronicle, the Hikayat Hasanuddin, names a different father for Sunan Ampel.
           This page follows the Javanese tradition as it is
           kept in Tuban and presents it as tradition, not as settled fact.
         </p>
@@ -215,12 +221,12 @@ const sources = [
   .journey h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.2rem; }
   .journey p { margin: 0; color: var(--muted); }
 
-  .virtues { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.5rem; }
-  .virtues > div { border-top: 1px solid var(--line); padding-block: 1.3rem 1.6rem; }
-  .virtues dt { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.4rem; }
-  .jv { font: 700 var(--step-3)/1 var(--serif); color: var(--sienna); }
-  .en { font-style: italic; color: var(--muted); }
-  .virtues dd { margin: 0; }
+  .books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.5rem; }
+  .books li { border-top: 1px solid var(--line); padding-block: 1.3rem 1.5rem; }
+  .books h3 { font: italic 700 var(--step-2)/1.15 var(--serif); color: var(--sienna); margin-bottom: 0.3rem; }
+  .who { font-weight: 700; margin-bottom: 0.4rem; }
+  .books li p:last-child { margin: 0; color: var(--muted); }
+  .books-end { margin-top: 2rem; font: italic 500 var(--step-1)/1.45 var(--serif); color: var(--umber); max-width: 52ch; }
 
   .note p { font-size: 1rem; color: var(--muted); }
   .note h3 { font-size: var(--step-1); font-weight: 700; margin-top: 1.5rem; }
