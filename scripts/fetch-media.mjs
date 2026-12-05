@@ -26,6 +26,11 @@ block('airiFiles').forEach((p, i) =>
   pairs.push({ local: `/media/events/airi-uz-2026/${pad(i + 1)}${ext(p)}`, remote: `${OLD}/${p}` }),
 );
 
+// Openly licensed images with full URLs: x('local', 'https://...', ...)
+for (const [, local, remote] of manifest.matchAll(/x\(\s*'([^']+)',\s*'(https:[^']+)'/g)) {
+  pairs.push({ local, remote });
+}
+
 let ok = 0, skipped = 0, failed = 0;
 for (const { local, remote } of pairs) {
   const target = join('public', local);
@@ -35,7 +40,7 @@ for (const { local, remote } of pairs) {
     continue;
   } catch {}
   try {
-    const res = await fetch(remote);
+    const res = await fetch(remote, { headers: { 'User-Agent': 'silkroadrn-website media fetch (https://silkroadrn.org)' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, Buffer.from(await res.arrayBuffer()));

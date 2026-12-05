@@ -101,3 +101,33 @@ export const allMedia: MediaItem[] = [
   ...gallery.airi,
   scopusCover,
 ];
+
+/**
+ * Openly licensed photographs from Wikimedia Commons (CC BY-SA 4.0).
+ * Credit and licence must be shown wherever these are used.
+ */
+export interface CreditedMedia extends MediaItem {
+  credit: string;
+  license: string;
+  page: string;
+}
+const x = (local: string, remote: string, alt: string, credit: string, page: string): CreditedMedia => ({
+  local, remote, alt, credit, page, license: 'CC BY-SA 4.0',
+});
+
+export const commons = {
+  rukhabad: x(
+    '/media/samarkand/rukhabad.jpg',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Rukhabad.jpg?width=1600',
+    'Rukhabad mausoleum in Samarkand, the tomb of Shaykh Burhan al-Din Sagarji',
+    'Nassima Chahboun',
+    'https://commons.wikimedia.org/wiki/File:Rukhabad.jpg',
+  ),
+  shahiZinda: x(
+    '/media/samarkand/shah-i-zinda.jpg',
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Portal_and_turquoise_dome_of_mausoleum_at_Shah-i_Zinda_Samarkand.jpg?width=1600',
+    'Portal and turquoise dome of a mausoleum at Shah-i-Zinda, Samarkand',
+    'Panpanchik',
+    'https://commons.wikimedia.org/wiki/File:Portal_and_turquoise_dome_of_mausoleum_at_Shah-i_Zinda_Samarkand.jpg',
+  ),
+};
