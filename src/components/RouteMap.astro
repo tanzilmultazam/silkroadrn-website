@@ -9,7 +9,7 @@ import { places } from '../data/site';
  * Schematic, not to scale: Central Asia is drawn enlarged so its partner
  * cities stay legible, and Indonesia sits apart at the end of the route.
  */
-const CA = { lon0: 61, lat0: 55, k: 26, ox: -19, oy: -5 }; // Central Asia box
+const CA = { lon0: 61, lat0: 55, k: 26, ox: 14, oy: 2 }; // Central Asia box
 const ID = { lon0: 117.15, lat0: -0.5, k: 14, ox: 540, oy: 420 }; // Indonesia box
 const isCA = (lon: number) => lon < 100;
 const x = (lon: number) => +(isCA(lon) ? CA.ox + (lon - CA.lon0) * CA.k : ID.ox + (lon - ID.lon0) * ID.k).toFixed(1);
@@ -17,7 +17,7 @@ const y = (lat: number, lon: number) => +(isCA(lon) ? CA.oy + (CA.lat0 - lat) * 
 
 const labels: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
   Sidoarjo: { dx: -12, dy: 5, anchor: 'end' },
-  Samarinda: { dx: 12, dy: 5, anchor: 'start' },
+  Samarinda: { dx: -12, dy: -8, anchor: 'end' },
   Tashkent: { dx: -10, dy: -8, anchor: 'end' },
   Samarkand: { dx: 0, dy: 24, anchor: 'middle' },
   Bukhara: { dx: -10, dy: 5, anchor: 'end' },
@@ -51,61 +51,80 @@ const H = 560;
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="route-title route-desc">
     <title id="route-title">Where the network works</title>
     <desc id="route-desc">
-      A route from Sidoarjo and Samarinda in Indonesia to partner cities in Uzbekistan, Tajikistan,
+      A caravan route from Sidoarjo and Samarinda in Indonesia to partner cities in Uzbekistan, Tajikistan,
       Kyrgyzstan and Kazakhstan: {places.map((p) => p.name).join(', ')}.
     </desc>
+    <defs>
+      <mask id="reveal" maskUnits="userSpaceOnUse">
+        <path class="reveal" d={route} pathLength="1" />
+      </mask>
+    </defs>
+
+    <rect class="frame" x="4" y="4" width={W - 8} height={H - 8} rx="6" />
+    <rect class="frame inner" x="12" y="12" width={W - 24} height={H - 24} rx="3" />
 
     <g class="regions" aria-hidden="true">
-      <text x="30" y="500">Central Asia</text>
-      <text x="590" y="552" text-anchor="end">Indonesia</text>
+      <text x="44" y="488">Central Asia</text>
+      <text x="572" y="540" text-anchor="end">Java</text>
     </g>
 
-    <path class="trail" d={route} pathLength="1" />
+    <g class="compass" transform="translate(520 92)" aria-hidden="true">
+      <circle r="34" />
+      <path class="star" d="M0 -40 L7 -7 L40 0 L7 7 L0 40 L-7 7 L-40 0 L-7 -7 Z" />
+      <path class="star-fill" d="M0 -40 L7 -7 L0 0 Z M40 0 L7 7 L0 0 Z M0 40 L-7 7 L0 0 Z M-40 0 L-7 -7 L0 0 Z" />
+      <text y="-46" text-anchor="middle">N</text>
+    </g>
+
+    <path class="trail" d={route} mask="url(#reveal)" />
 
     <g class="places notranslate">
       {places.map((p) => {
         const l = labels[p.name];
         return (
           <g class={p.home ? 'place home' : 'place'}>
-            <circle cx={P[p.name].px} cy={P[p.name].py} r={p.home ? 8 : 5.5} />
-            {p.home && <circle class="halo" cx={P[p.name].px} cy={P[p.name].py} r="14" />}
+            {p.home && <circle class="halo" cx={P[p.name].px} cy={P[p.name].py} r="15" />}
+            <circle cx={P[p.name].px} cy={P[p.name].py} r={p.home ? 7.5 : 5} />
             <text x={P[p.name].px + l.dx} y={P[p.name].py + l.dy} text-anchor={l.anchor}>{p.name}</text>
           </g>
         );
       })}
     </g>
   </svg>
-  <figcaption>From the secretariat in Sidoarjo to partner universities across Central Asia.</figcaption>
+  <figcaption>The caravan route of the network: from the secretariat in Sidoarjo to partner universities across Central Asia. Schematic, not to scale.</figcaption>
 </figure>
 
 <style>
-  .route {
-    margin: 0;
-    background: var(--lapis-deep);
-    border-radius: 20px;
-    padding: clamp(1rem, 3vw, 1.75rem);
-    color: #c9d4e3;
+  .route { margin: 0; }
+  svg {
+    width: 100%; height: auto; display: block;
+    background: var(--paper) var(--grain);
+    border-radius: 10px;
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -18px rgba(46, 28, 17, 0.45);
   }
-  svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .regions text { fill: rgba(255, 255, 255, 0.32); font: italic 500 22px var(--serif); }
+  .frame { fill: none; stroke: var(--umber); stroke-width: 1.5; opacity: 0.55; }
+  .frame.inner { stroke-width: 0.75; opacity: 0.4; }
+  .regions text { fill: var(--muted); font: italic 500 24px var(--serif); opacity: 0.75; }
+  .compass circle { fill: none; stroke: var(--umber); stroke-width: 0.8; opacity: 0.5; }
+  .compass .star { fill: var(--paper); stroke: var(--umber); stroke-width: 1; opacity: 0.8; }
+  .compass .star-fill { fill: var(--umber); opacity: 0.55; }
+  .compass text { fill: var(--umber); font: 700 14px var(--serif); }
+  .reveal {
+    fill: none; stroke: #fff; stroke-width: 12;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: draw 3s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
   .trail {
-    fill: none;
-    stroke: var(--saffron);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw 2.6s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    fill: none; stroke: var(--sienna); stroke-width: 2.4;
+    stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 6;
   }
-  .place circle { fill: #fff; stroke: var(--lapis-deep); stroke-width: 2; }
-  .place.home circle { fill: var(--saffron); }
-  .place .halo { fill: none; stroke: var(--saffron); stroke-width: 1.5; opacity: 0.5; }
-  .place text { fill: #e8eef6; font: 600 15px var(--sans); paint-order: stroke; stroke: var(--lapis-deep); stroke-width: 4px; }
-  .place.home text { fill: var(--saffron); font-size: 16px; }
-  figcaption { font-size: 0.875rem; margin-top: 0.75rem; }
+  .place circle { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+  .place.home circle { fill: var(--sienna); }
+  .place .halo { fill: none; stroke: var(--saffron); stroke-width: 1.5; }
+  .place text { fill: var(--ink); font: 700 16px var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+  .place.home text { fill: var(--sienna); font-size: 17px; }
+  figcaption { font-size: 0.9375rem; margin-top: 0.8rem; color: var(--muted); font-style: italic; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .trail { stroke-dashoffset: 0; animation: none; }
+    .reveal { stroke-dashoffset: 0; animation: none; }
   }
 </style>

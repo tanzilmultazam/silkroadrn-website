@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinBand from '../components/JoinBand.astro';
+
+const journey = [
+  { place: 'Samarkand', note: 'The city in his name. Under Timurid rule a capital of scholarship, where paper had been made since the eighth century.' },
+  { place: 'Champa', note: 'Javanese tradition says he married a princess of Champa, on the coast of present-day Vietnam, and raised two sons there: Ali Murtadho and Ali Rahmatullah.' },
+  { place: 'Gesik, Tuban', note: 'The family landed east of Tuban, then an international port of Majapahit. He fell ill and was buried at Gesikharjo, on the shore of the Java Sea.' },
+  { place: 'Ampel, Surabaya', note: 'His son Ali Rahmatullah became Sunan Ampel and founded the Ampel Denta school, which trained the next generation of Java’s teachers.' },
+  { place: 'Sidoarjo', note: 'Today the network’s secretariat stands less than an hour’s drive from Ampel, at the library of Universitas Muhammadiyah Sidoarjo.' },
+];
+
+const virtues = [
+  { jv: 'Sabar', en: 'Patience', how: 'Research, review and indexing take years. We build partnerships for the long road, not for one event.' },
+  { jv: 'Neriman', en: 'Acceptance', how: 'Every university joins from where it is: a new journal, a first workshop, a first co-authored paper.' },
+  { jv: 'Ngalah', en: 'Yielding', how: 'Credit is shared fairly. Partners are co-authors and co-organisers, never only an audience.' },
+  { jv: 'Loman', en: 'Generosity', how: 'Knowledge is given freely: open webinars, open materials, and a preference for open access publishing.' },
+  { jv: 'Akas', en: 'Firmness', how: 'We hold the line on research integrity and steer authors away from predatory journals and shortcuts.' },
+  { jv: 'Temen', en: 'Earnestness', how: 'What is signed in an agreement is carried out: training delivered, events held, papers finished.' },
+];
+
+const sources = [
+  {
+    text: 'Mukaffa, Z. (2017). A new account on the portrait of Ibrahim Asmarakandi and his Sufism approach in Islamization of Java. Journal of Indonesian Islam, 11(1), 175–200.',
+    href: 'https://doi.org/10.15642/jiis.2017.11.1.175-200',
+  },
+  {
+    text: 'Luminet, J.-P. (2018). Ulugh Beg, prince of stars. arXiv:1804.08352.',
+    href: 'https://arxiv.org/abs/1804.08352',
+  },
+  {
+    text: 'UNESCO Silk Roads Programme. The importance of paper making technology in cultural exchange along the Silk Roads.',
+    href: 'https://fr.unesco.org/silkroad/node/11083',
+  },
+  {
+    text: 'NU Online (2013, 31 August). Makam Asmoro Qondi di Gesikharjo.',
+    href: 'https://www.nu.or.id/daerah/makam-asmoro-qondi-di-gesikharjo-Xyk7I',
+  },
+  {
+    text: 'detikJatim (2023). Sosok Syekh Asmoroqondi, bapak dan kakek dari tiga Wali Songo.',
+    href: 'https://www.detik.com/jatim/budaya/d-7268687/sosok-syekh-asmoroqondi-bapak-dan-kakek-dari-tiga-wali-songo',
+  },
+];
+---
+<Base
+  title="Why the Silk Road"
+  description="Why a Silk Road research network: the old routes carried knowledge, and one of them ran from Samarkand to Java."
+>
+  <header class="page-head wrap intro">
+    <h1>Why the Silk Road</h1>
+    <p class="lede">
+      The Silk Road was never a single road, and it never carried only silk. Along it travelled paper,
+      numbers, star tables, medicine and faith. One of its threads reached all the way to Java.
+    </p>
+  </header>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <section class="band band--paper" aria-labelledby="k-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="k-title">A road that carried knowledge</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Samarkand was making paper by the middle of the eighth century, and paper changed what scholars
+          could do: books became light enough to carry across deserts. Six centuries later, in 1429,
+          Ulugh Beg opened his observatory in the same city, and its star catalogue was used for
+          generations. For long stretches of history, Central Asia did not sit at the edge of learning.
+          It stood at its centre.
+        </p>
+        <p>
+          Today the picture has changed. Universities in Central Asia and in Indonesia both publish from
+          outside the centres of global academic publishing. Their journals are young, their editors are
+          learning international standards, and their researchers often work alone. They share the same
+          problem and rarely talk to each other.
+        </p>
+        <p class="claim">
+          Silkroad Research Network starts from a simple idea: the old routes worked because knowledge
+          travelled with people. If editors, researchers and librarians travel those routes again, the
+          knowledge will follow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band samarkand" aria-labelledby="s-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="s-title">From Samarkand to Java</h2>
+        <p class="lede">
+          Javanese tradition remembers a scholar named Syekh Ibrahim as-Samarqandi — Ibrahim Asmarakandi
+          to the people of Java. His name means “of Samarkand”.
+        </p>
+      </div>
+
+      <div class="story">
+        <div class="prose">
+          <p>
+            According to the tradition kept in Javanese chronicles and at his grave, Ibrahim as-Samarqandi
+            travelled by way of Champa to the north coast of Java in the last decades of Majapahit. He
+            was the father of Sunan Ampel and the grandfather of Sunan Bonang and Sunan Drajat — three of
+            the Wali Songo, the nine saints remembered for bringing Islam to Java.
+          </p>
+          <p>
+            Historians describe his way of teaching as Sufi in character and tolerant toward the
+            Hindu-Buddhist society around him. Islam on Java grew through schools, trade and
+            conversation rather than conquest, and that is the kind of exchange this network wants to
+            renew: between scholars, in good faith, over a long distance.
+          </p>
+          <p>
+            Reviving the connection between Samarkand and Java is therefore not nostalgia. It is a
+            reminder that the two regions were once linked by teachers, and can be linked again by
+            journals, classrooms and shared research.
+          </p>
+        </div>
+
+        <ol class="journey" aria-label="The route of Ibrahim as-Samarqandi and his family, as told in Javanese tradition">
+          {journey.map((j) => (
+            <li><h3 class="notranslate" translate="no">{j.place}</h3><p>{j.note}</p></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <section class="band band--paper" aria-labelledby="v-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="v-title">Six words at Gesikharjo</h2>
+        <p class="lede">
+          Six Javanese virtues are written at the tomb complex of Syekh Ibrahim Asmarakandi in Gesikharjo,
+          Tuban. We take them as the manners of the network.
+        </p>
+      </div>
+      <dl class="virtues">
+        {virtues.map((v) => (
+          <div>
+            <dt><span class="jv notranslate" translate="no">{v.jv}</span><span class="en">{v.en}</span></dt>
+            <dd>{v.how}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="n-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="n-title" class="small">A note on history</h2>
+      </div>
+      <div class="prose note">
+        <p>
+          The life of Ibrahim as-Samarqandi comes to us mainly through Javanese chronicles, genealogies
+          and oral tradition, and historians do not agree on every detail. Some transcriptions of the
+          chronicles give the name “as-Samarqandi” to Maulana Malik Ibrahim of Gresik, whose tombstone
+          points to an origin in Kashan, Persia; local tradition and other scholars treat Ibrahim
+          Asmarakandi of Tuban as a different person. This page follows the Javanese tradition as it is
+          kept in Tuban and presents it as tradition, not as settled fact.
+        </p>
+        <h3>Sources</h3>
+        <ul class="sources">
+          {sources.map((s) => <li>{s.text} <a href={s.href} rel="noopener">{s.href.replace(/^https?:\/\//, '')}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <JoinBand />
+</Base>
+
+<style>
+  .intro h1 { max-width: 14ch; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3rem; }
+  .two h2 { font-size: var(--step-3); }
+  .two h2.small { font-size: var(--step-2); }
+  .claim {
+    font: italic 500 var(--step-1)/1.45 var(--serif);
+    color: var(--umber);
+    border-left: 3px solid var(--saffron);
+    padding-left: 1.1rem;
+  }
+
+  .samarkand { background: var(--parchment); }
+  .story { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .journey { list-style: none; margin: 0; padding: 0; position: relative; }
+  .journey::before {
+    content: ''; position: absolute; left: 0.55rem; top: 0.6rem; bottom: 0.6rem;
+    border-left: 2px dashed var(--sienna); opacity: 0.6;
+  }
+  .journey li { position: relative; padding: 0 0 1.5rem 2.4rem; }
+  .journey li::before {
+    content: ''; position: absolute; left: 0; top: 0.35rem;
+    width: 1.1rem; height: 1.1rem; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--sienna);
+  }
+  .journey li:first-child::before, .journey li:last-child::before { background: var(--sienna); }
+  .journey h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.2rem; }
+  .journey p { margin: 0; color: var(--muted); }
+
+  .virtues { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 2.5rem; }
+  .virtues > div { border-top: 1px solid var(--line); padding-block: 1.3rem 1.6rem; }
+  .virtues dt { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.4rem; }
+  .jv { font: 700 var(--step-3)/1 var(--serif); color: var(--sienna); }
+  .en { font-style: italic; color: var(--muted); }
+  .virtues dd { margin: 0; }
+
+  .note p { font-size: 1rem; color: var(--muted); }
+  .note h3 { font-size: var(--step-1); font-weight: 700; margin-top: 1.5rem; }
+  .sources { padding-left: 1.1rem; margin: 0; font-size: 0.9375rem; color: var(--muted); }
+  .sources li { margin-bottom: 0.5rem; }
+  .sources a { overflow-wrap: anywhere; }
+
+  @media (max-width: 820px) {
+    .two, .story { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

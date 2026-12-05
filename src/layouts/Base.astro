@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#16325c" />
+    <meta name="theme-color" content="#4a2c1a" />
   </head>
   <body>
     <a class="skip visually-hidden" href="#main">Skip to content</a>
@@ -98,7 +98,7 @@ const year = new Date().getFullYear();
         background: var(--paper); padding: 0.6rem 1rem;
       }
       .site-header {
-        background: color-mix(in srgb, var(--stone) 92%, transparent);
+        background: color-mix(in srgb, var(--parchment) 92%, transparent);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid var(--line);
         position: sticky; top: 0; z-index: 20;
@@ -109,23 +109,23 @@ const year = new Date().getFullYear();
       .nav { margin-left: auto; }
       .nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
       .nav a { color: var(--ink); text-decoration: none; font-size: 0.9375rem; padding-block: 0.4rem; }
-      .nav a:hover, .nav a[aria-current='page'] { color: var(--tile); box-shadow: inset 0 -2px 0 var(--saffron); }
+      .nav a:hover, .nav a[aria-current='page'] { color: var(--sienna); box-shadow: inset 0 -2px 0 var(--saffron); }
       .tools { display: flex; align-items: center; gap: 0.75rem; }
 
       .menu { display: none; position: relative; }
       .menu summary {
         list-style: none; cursor: pointer; font-weight: 600; font-size: 0.9375rem;
-        color: var(--lapis); padding: 0.5rem 0.8rem; border: 1px solid var(--lapis); border-radius: 999px;
+        color: var(--umber); padding: 0.5rem 0.8rem; border: 1px solid var(--umber); border-radius: 999px;
       }
       .menu summary::-webkit-details-marker { display: none; }
       .menu ul {
         position: absolute; right: 0; top: calc(100% + 0.6rem);
         background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
         list-style: none; margin: 0; padding: 0.5rem; min-width: 12rem;
-        box-shadow: 0 12px 32px rgba(22, 50, 92, 0.14);
+        box-shadow: 0 12px 32px rgba(46, 28, 17, 0.18);
       }
       .menu a { display: block; padding: 0.6rem 0.8rem; color: var(--ink); text-decoration: none; border-radius: 8px; }
-      .menu a:hover, .menu a[aria-current='page'] { background: var(--tile-light); color: var(--lapis); }
+      .menu a:hover, .menu a[aria-current='page'] { background: var(--sienna-light); color: var(--umber); }
 
       @media (max-width: 980px) {
         .nav { display: none; }
@@ -136,7 +136,7 @@ const year = new Date().getFullYear();
         .brand img { height: 40px; }
       }
 
-      .site-footer { background: var(--lapis-deep); color: #c9d4e3; padding-top: 3.5rem; font-size: 0.9375rem; }
+      .site-footer { background: var(--umber-deep) var(--girih-dark); color: var(--on-dark); padding-top: 3.5rem; font-size: 0.9375rem; }
       .site-footer a { color: #fff; }
       .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
       .f-name { font: 700 1.25rem var(--serif); color: #fff; }

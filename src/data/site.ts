@@ -13,6 +13,7 @@ export const site = {
 
 export const nav = [
   { href: '/about/', label: 'About' },
+  { href: '/why-silk-road/', label: 'Why Silk Road' },
   { href: '/programs/', label: 'Programs' },
   { href: '/partners/', label: 'Partners' },
   { href: '/events/', label: 'Events' },
