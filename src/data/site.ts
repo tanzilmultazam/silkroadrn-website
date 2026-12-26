@@ -18,7 +18,7 @@ export const nav = [
   { href: '/research/', label: 'Research' },
   { href: '/programs/', label: 'Programs' },
   { href: '/impact/', label: 'Impact' },
-  { href: '/events/', label: 'Events' },
+  { href: '/activities/', label: 'Activities' },
   { href: '/partners/', label: 'Partners' },
   { href: '/work-with-us/', label: 'Work with us' },
 ];
@@ -26,6 +26,7 @@ export const nav = [
 /** Further pages, shown in the mobile menu and the footer. */
 export const navMore = [
   { href: '/team/', label: 'Team' },
+  { href: '/events/', label: 'Events' },
   { href: '/resources/', label: 'Resources' },
   { href: '/gallery/', label: 'Gallery' },
   { href: '/contact/', label: 'Contact' },
@@ -135,8 +136,9 @@ export const places = [
   { name: 'Almaty', lon: 76.95, lat: 43.24, note: 'KazNARU' },
   { name: 'Astana', lon: 71.43, lat: 51.13, note: 'Esil University' },
   { name: 'Kokshetau', lon: 69.39, lat: 53.28, note: 'Ualikhanov University' },
-  { name: 'Bishkek', lon: 74.59, lat: 42.87, note: 'Kyrgyzstan partners' },
-  { name: 'Dushanbe', lon: 68.79, lat: 38.56, note: 'Tajikistan partners' },
+  { name: 'Bishkek', lon: 74.59, lat: 42.87, note: 'Exploratory meetings, 2024' },
+  { name: 'Khujand', lon: 69.62, lat: 40.28, note: 'Tajik State University of Commerce' },
+  { name: 'Shymkent', lon: 69.6, lat: 42.32, note: 'Auezov South Kazakhstan University' },
 ];
 
 export const resources = {

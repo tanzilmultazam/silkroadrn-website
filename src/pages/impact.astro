@@ -2,6 +2,15 @@
 import Base from '../layouts/Base.astro';
 import JoinBand from '../components/JoinBand.astro';
 import { reach, milestones, outputs, alignment } from '../data/org';
+import { groups, count, cities, countries, institutions, signedInstitutions } from '../lib/activityStats';
+
+const figures = [
+  { value: String(count(groups['Talks, lectures and training'])), label: 'talks, lectures and training sessions in Central Asia' },
+  { value: String(signedInstitutions.length), label: 'Central Asian institutions with signed cooperation agreements' },
+  { value: String(institutions.length), label: `institutions engaged in ${countries.length} Central Asian countries` },
+  { value: String(cities.length), label: 'Central Asian cities visited' },
+  ...reach,
+];
 ---
 <Base title="Impact" description="The track record of Silkroad Research Network: dated milestones, outputs, reach and alignment with UNESCO and the Sustainable Development Goals.">
   <header class="page-head wrap intro">
@@ -12,11 +21,11 @@ import { reach, milestones, outputs, alignment } from '../data/org';
     </p>
   </header>
 
-  {reach.length > 0 && (
+  {figures.length > 0 && (
     <section class="band band--umber reach" aria-label="Reach at a glance">
       <div class="wrap">
         <ul class="figures">
-          {reach.map((r) => <li><span class="v">{r.value}</span><span class="l">{r.label}</span></li>)}
+          {figures.map((r) => <li><span class="v">{r.value}</span><span class="l">{r.label}</span></li>)}
         </ul>
       </div>
     </section>
@@ -26,7 +35,7 @@ import { reach, milestones, outputs, alignment } from '../data/org';
     <div class="wrap two">
       <div>
         <h2 id="m-title">Milestones</h2>
-        <p class="side">Newest first. Each milestone links to its record where one exists.</p>
+        <p class="side">Newest first. Each milestone links to its record where one exists. <a href="/activities/">See every activity.</a></p>
       </div>
       <ol class="timeline">
         {milestones.map((m) => (

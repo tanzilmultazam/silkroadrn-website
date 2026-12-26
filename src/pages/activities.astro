@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { activities, groups, count, cities, countries, years, firstYear } from '../lib/activityStats';
+
+const kindClass = (k: string) =>
+  ['Keynote', 'Talk', 'Guest lecture', 'Training'].includes(k) ? 'k-talk'
+  : k === 'Agreement' ? 'k-agree'
+  : ['Award', 'Honour', 'Grant'].includes(k) ? 'k-award'
+  : 'k-visit';
+
+const isExternal = (u: string) => /^https?:/.test(u);
+---
+<Base title="Activities in Central Asia" description="Every talk, training, visit, agreement and award of Silkroad Research Network in Kazakhstan, Uzbekistan, Kyrgyzstan and Tajikistan since 2023.">
+  <header class="page-head wrap intro">
+    <h1>Activities in Central Asia</h1>
+    <p class="lede">
+      Every talk, training, visit, agreement and award of the network in Central Asia since {firstYear},
+      newest first, with a link to the report wherever one exists.
+    </p>
+  </header>
+
+  <section class="band band--umber stats" aria-label="Activities at a glance">
+    <div class="wrap">
+      <ul class="figures">
+        {Object.entries(groups).map(([label, kinds]) => (
+          <li><span class="v">{count(kinds)}</span><span class="l">{label.toLowerCase()}</span></li>
+        ))}
+        <li><span class="v">{cities.length}</span><span class="l">cities in {countries.length} countries: {countries.join(', ')}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="years wrap" aria-label="Jump to year">
+    {years.map((y) => <a href={`#y${y}`}>{y}</a>)}
+  </nav>
+
+  {years.map((y, i) => (
+    <section class:list={['band', { 'band--paper': i % 2 === 0 }]} id={`y${y}`} aria-labelledby={`h${y}`}>
+      <div class="wrap">
+        <h2 id={`h${y}`}>{y}</h2>
+        <ol class="list">
+          {activities.filter((a) => a.date.startsWith(y)).map((a) => (
+            <li class:list={{ withphoto: !!a.photo }}>
+              <div class="meta">
+                <time datetime={a.date}>{a.label}</time>
+                <span class:list={['kind', kindClass(a.kind)]}>{a.kind}</span>
+              </div>
+              <div class="body">
+                <h3>{a.url ? <a href={a.url} rel={isExternal(a.url) ? 'noopener' : undefined}>{a.title}</a> : a.title}</h3>
+                <p class="where">
+                  {[a.place, a.country].filter(Boolean).join(', ')}{a.online ? ' (hybrid)' : ''}
+                  {a.institutions.length > 0 && <span class="notranslate" translate="no"> · {a.institutions.join('; ')}</span>}
+                </p>
+                {a.summary && <p class="sum">{a.summary}</p>}
+                {a.funder && <p class="sum">Funder: {a.funder}</p>}
+              </div>
+              {a.photo && (
+                <figure>
+                  <img src={a.photo.src} alt={a.photo.caption} loading="lazy" width="640" height="480" />
+                </figure>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+
+  <section class="band band--paper" aria-labelledby="note-title">
+    <div class="wrap note">
+      <h2 id="note-title" class="small">About this record</h2>
+      <p>
+        Agreements listed here were signed by Universitas Muhammadiyah Sidoarjo or its Library, which hosts
+        the network, as part of the network’s programme in Central Asia. Awards and honours were conferred on the
+        network’s director. The record is kept up to date from the director’s public portfolio.
+      </p>
+    </div>
+  </section>
+
+  <JoinBand />
+</Base>
+
+<style>
+  .intro h1 { max-width: 16ch; }
+  .stats { padding-block: clamp(2rem, 5vw, 3rem); }
+  .figures { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 1.5rem 2rem; }
+  .figures li { display: grid; gap: 0.3rem; border-left: 2px solid var(--saffron); padding-left: 1rem; }
+  .v { font: 700 clamp(2.2rem, 5vw, 3rem)/1 var(--serif); color: #fff; }
+  .l { color: var(--on-dark); font-size: 1rem; line-height: 1.4; }
+
+  .years { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 1.25rem; }
+  .years a { font-weight: 700; text-decoration: none; padding: 0.45rem 1rem; border-radius: 999px; border: 1.5px solid var(--sienna); color: var(--sienna); }
+  .years a:hover { background: var(--sienna); color: #fff; }
+
+  section[id^='y'] { scroll-margin-top: 5rem; }
+  h2 { font-size: var(--step-4); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.5rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .list li.withphoto { grid-template-columns: 9.5rem minmax(0, 1fr) 13rem; }
+  .meta { display: grid; gap: 0.45rem; align-content: start; }
+  time { font-weight: 700; color: var(--umber); }
+  .kind { justify-self: start; font: 700 0.75rem/1 var(--sans); padding: 0.32rem 0.6rem; border-radius: 999px; border: 1.5px solid currentColor; }
+  .k-talk { color: var(--sienna); background: var(--sienna-light); }
+  .k-agree { color: #3f6b3a; background: #e3ecd9; }
+  .k-visit { color: var(--tileblue); background: #dde7ee; }
+  .k-award { color: #7a5a12; background: #f3e4bf; }
+  .body h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.25rem; }
+  .body h3 a { color: var(--umber); }
+  .where { margin: 0 0 0.3rem; color: var(--sienna); font-weight: 600; font-size: 0.9375rem; }
+  .sum { margin: 0; color: var(--muted); font-size: 1rem; }
+  figure { margin: 0; }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 4px solid var(--paper); box-shadow: 0 10px 24px -14px rgba(46, 28, 17, 0.5); }
+
+  .note h2.small { font-size: var(--step-2); }
+  .note p { color: var(--muted); max-width: 72ch; }
+
+  @media (max-width: 760px) {
+    .list li, .list li.withphoto { grid-template-columns: 1fr; gap: 0.6rem; }
+    .meta { grid-auto-flow: column; justify-content: start; align-items: center; gap: 0.8rem; }
+    figure { max-width: 22rem; }
+  }
+</style>

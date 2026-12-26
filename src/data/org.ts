@@ -19,55 +19,98 @@ export const org = {
   email: null as string | null,
 };
 
-/** Reach figures. Shown on the Impact page only when confirmed with evidence. */
+/**
+ * Reach figures not derived from the activity record.
+ * Figures from the record (talks, agreements, cities, institutions) are computed in src/lib/activityStats.ts.
+ */
 export const reach: { value: string; label: string }[] = [
   { value: '11', label: 'countries with members or partners' },
-  { value: '10', label: 'host, supporting and partner institutions listed on this site' },
   { value: '9', label: 'open webinars for editors and researchers' },
-  { value: '10', label: 'journal editors who trained researchers at Scopus Camp 2025' },
 ];
 
 /** Dated record of what the network has done. Newest first. */
 export const milestones: { date: string; label: string; title: string; body: string; href?: string }[] = [
   {
-    date: '2026-12',
-    label: 'December 2026',
+    date: '2026-12', label: 'December 2026',
     title: 'Book 1 of the Samarkand and Java series completed',
     body: 'First volume of a three-volume connected history of Samarkand and Java, written by a team from Indonesia and Uzbekistan.',
     href: '/research/',
   },
   {
-    date: '2026-10',
-    label: 'October 2026',
+    date: '2026-11', label: 'November 2026',
+    title: 'Erasmus+ project with network partners in Kazakhstan and Uzbekistan',
+    body: 'INSPIRE 21 (2026–2029), an EU Erasmus+ Capacity Building in Higher Education project, is coordinated by the A.K. Kussayinov Eurasian Humanities Institute, a network partner. Universitas Muhammadiyah Sidoarjo, host of the network, is one of nine partners from six countries.',
+    href: 'https://egi.edu.kz/en/2026/10/30/eagi-stal-koordinatorom-novogo-proekta-erasmus-cbhe-inspire-21/',
+  },
+  {
+    date: '2026-11', label: 'November 2026',
+    title: 'Two honorary professorships in Astana',
+    body: 'Esil University and the A.K. Kussayinov Eurasian Humanities Institute named the network’s director Honorary Professor during an academic visit with a keynote, a guest lecture and a round table.',
+    href: 'https://umsida.ac.id/dosen-umsida-raih-2-gelar-honorary-professor/',
+  },
+  {
+    date: '2026-10', label: 'October 2026',
     title: 'Network director elected to the Crossref Board',
-    body: 'Mochammad Tanzil Multazam was elected by Crossref’s members to its Board of Directors for 2027–2029, bringing the perspective of smaller publishers in Asia to global research infrastructure.',
+    body: 'Elected by Crossref’s members to its Board of Directors for 2027–2029.',
     href: 'https://www.crossref.org/blog/good-infrastructure-is-patient-work-%23crossref2026-highlights/',
   },
   {
-    date: '2026-02-27',
-    label: 'February 2026',
+    date: '2026-08', label: 'August 2026',
+    title: 'Crossref support for universities in Tashkent and Samarkand',
+    body: 'A week of hands-on help with DOI registration and metadata at Tashkent State Transport University and Zarmed University.',
+    href: '/activities/#y2026',
+  },
+  {
+    date: '2026-02-27', label: 'February 2026',
     title: 'Cooperation agreement with AIRI.uz, Tashkent',
-    body: 'Three-party agreement between AIRI.uz, Relawan Jurnal Indonesia and Silkroad Research Network on academic exchange, researcher capacity building and joint events.',
+    body: 'Three-party agreement between AIRI.uz, Relawan Jurnal Indonesia and Silkroad Research Network.',
     href: '/events/airi-uz-collaboration/',
   },
   {
-    date: '2026-02',
-    label: 'February 2026',
+    date: '2026-02', label: 'February 2026',
     title: 'Global Summit on Diamond Open Access, Bengaluru',
     body: 'The network’s director presented a model for a sustainable, high-integrity Diamond Open Access ecosystem built around the article rather than the journal.',
   },
   {
-    date: '2025-07-18',
-    label: 'July 2025',
+    date: '2025-09', label: 'September 2025',
+    title: 'Recognition from Tajikistan',
+    body: 'The Institute of Economy and Trade of the Tajik State University of Commerce, Khujand, thanked the network’s director for guiding the development of its scientific journal.',
+    href: 'https://library.umsida.ac.id/direktur-perpustakaan-umsida-raih-apresiasi-internasional-dari-tajikistan/',
+  },
+  {
+    date: '2025-07-18', label: 'July 2025',
     title: 'Scopus Camp 2025, Samarkand',
-    body: 'Two days of academic writing and journal management training led by ten editors of Scopus- and DOAJ-indexed journals, with an international seminar at Alfraganus University.',
+    body: 'Two days of academic writing and journal management training led by ten editors of Scopus- and DOAJ-indexed journals.',
     href: '/events/scopus-camp-2025/',
   },
   {
-    date: '2023',
-    label: '2023',
+    date: '2024-11', label: 'November 2024',
+    title: 'International award in Samarkand; partnership agenda in Makassar',
+    body: 'The Samarkand Branch of Tashkent State University of Economics honoured the network’s director for advancing education and research in Central Asia through the network. The same month, STIEM Bongaya in Makassar held a partnership agenda with universities from Kazakhstan and Uzbekistan.',
+    href: 'https://library.umsida.ac.id/direktur-perpustakaan-universitas-muhammadiyah-sidoarjo-terima-penghargaan-internasional-dari-samarkand-branch-of-tashkent-state-university-of-economics/',
+  },
+  {
+    date: '2024-10', label: 'October 2024',
+    title: 'Astana and Tashkent: agreements, keynote and training',
+    body: 'Agreements with Alem University, the A.K. Kussayinov Eurasian Humanities Institute and the Tashkent branch of Plekhanov Russian University of Economics; a keynote and three days of article-writing training at Esil University.',
+    href: '/activities/#y2024',
+  },
+  {
+    date: '2024-02', label: 'February 2024',
+    title: 'Network tour of Kazakhstan, Uzbekistan and Kyrgyzstan',
+    body: 'Visits to Almaty, Astana, Kokshetau, Shymkent, Tashkent and Bishkek, with agreements signed by four Kazakh universities.',
+    href: '/activities/#y2024',
+  },
+  {
+    date: '2023-10', label: 'October 2023',
     title: 'Network founded',
-    body: 'Silkroad Research Network founded as a cooperation between the UMSIDA Library and Relawan Jurnal Indonesia, with co-founders in Uzbekistan.',
+    body: 'Silkroad Research Network founded in Sidoarjo and Samarkand as a cooperation between the UMSIDA Library and Relawan Jurnal Indonesia, with co-founders in Uzbekistan.',
+  },
+  {
+    date: '2023-06', label: 'June to August 2023',
+    title: 'Groundwork in Uzbekistan and Tajikistan',
+    body: 'An agreement with Bukhara State University on journal management, then partnership meetings with seven universities in Samarkand, Bukhara and Khujand.',
+    href: '/activities/#y2023',
   },
 ];
 

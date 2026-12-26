@@ -3,23 +3,83 @@ import Base from '../layouts/Base.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import JoinBand from '../components/JoinBand.astro';
 import { partnerCountries } from '../data/site';
+import { caInstitutions } from '../data/activities';
+
+const byCountry = [...new Set(caInstitutions.map((i) => i.country))].map((country) => ({
+  country,
+  list: caInstitutions.filter((i) => i.country === country),
+}));
+const signed = caInstitutions.filter((i) => i.relations.includes('Agreement')).length;
 ---
-<Base title="Partners" description="Universities and organisations that work with Silkroad Research Network.">
-  <header class="page-head wrap">
+<Base title="Partners" description="Universities and organisations that work with Silkroad Research Network in Indonesia and Central Asia.">
+  <header class="page-head wrap intro">
     <h1>Partners and supporters</h1>
-    <p class="lede">Universities and organisations that host, fund or co-organise the network's work.</p>
+    <p class="lede">
+      Universities and organisations that host, fund or co-organise the network’s work, and the
+      {caInstitutions.length} Central Asian institutions it has worked with since 2023.
+    </p>
   </header>
-  <section class="band band--paper">
+
+  <section class="band band--paper" aria-labelledby="sup-title">
     <div class="wrap">
+      <h2 id="sup-title">Host, supporters and core partners</h2>
       <PartnerLogos detailed />
-      <h2 class="countries-title">Countries in the network</h2>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ca-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ca-title">Institutions in Central Asia</h2>
+        <p class="lede">
+          {signed} have signed cooperation agreements; the others have hosted training, talks or
+          partnership meetings, or share a joint grant. <a href="/activities/">See every activity.</a>
+        </p>
+      </div>
+      <div class="countries-grid">
+        {byCountry.map((c) => (
+          <div>
+            <h3>{c.country} <span>{c.list.length}</span></h3>
+            <ul class="inst">
+              {c.list.map((i) => (
+                <li>
+                  <span class="name notranslate" translate="no">{i.name}</span>
+                  <span class="rel">{i.relations.join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="note">
+        Agreements were signed by Universitas Muhammadiyah Sidoarjo or its Library, which hosts the network, as
+        part of the network’s programme in Central Asia.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="c-title">
+    <div class="wrap">
+      <h2 id="c-title" class="countries-title">Countries in the network</h2>
       <ul class="countries">{partnerCountries.map((c) => <li>{c}</li>)}</ul>
     </div>
   </section>
+
   <JoinBand />
 </Base>
+
 <style>
-  .countries-title { font-size: var(--step-3); margin-top: 3.5rem; }
+  .intro h1 { max-width: 16ch; }
+  h2 { font-size: var(--step-3); }
+  .countries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 2.5rem 3rem; }
+  .countries-grid h3 { font-size: var(--step-2); font-weight: 700; display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .countries-grid h3 span { font: 700 0.875rem var(--sans); color: var(--sienna); border: 1.5px solid var(--sienna); border-radius: 999px; padding: 0.1rem 0.55rem; }
+  .inst { list-style: none; margin: 0; padding: 0; }
+  .inst li { display: grid; gap: 0.1rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+  .name { font-weight: 700; color: var(--umber); line-height: 1.35; }
+  .rel { font-size: 0.875rem; color: var(--muted); }
+  .note { margin-top: 2rem; color: var(--muted); max-width: 72ch; }
+  .countries-title { margin: 0 0 1rem; }
   .countries { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .countries li { padding: 0.45rem 1rem; border-radius: 999px; background: var(--sienna-light); color: var(--umber); font-weight: 600; font-size: 0.9375rem; }
 </style>
