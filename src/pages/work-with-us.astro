@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import { fundable, currentSupport, org } from '../data/org';
+import { site } from '../data/site';
+
+const ways = [
+  { title: 'Fund a programme', body: 'Support one of the programmes below, in whole or in part. We co-design the scope, budget and reporting with you.' },
+  { title: 'Join as a university or journal', body: 'Sign a cooperation agreement and take part in training, joint events and research.' },
+  { title: 'Host an event', body: 'Bring a camp, workshop or seminar to your campus, with trainers from the network.' },
+  { title: 'Share expertise', body: 'Teach a webinar, mentor a journal, or contribute sources and translations to the Samarkand and Java research.' },
+];
+
+const docs = [
+  'Organisation profile and track record',
+  'Concept notes for each programme below',
+  'Letters of support from partner institutions',
+  'Cooperation agreements with partners',
+  'Curricula vitae of the core team',
+];
+---
+<Base title="Work with us" description="Programmes ready for funding and ways to partner with Silkroad Research Network: an editors academy, the Samarkand and Java research, and open research infrastructure for Central Asia.">
+  <header class="page-head wrap intro">
+    <h1>Work with us</h1>
+    <p class="lede">
+      For funders, foundations, universities and international organisations who share our aim: research
+      from Central Asia and Indonesia that is published well, openly and together.
+    </p>
+  </header>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <section class="band band--paper" aria-labelledby="p-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="p-title">Programmes ready for funding</h2>
+        <p class="lede">Each one builds on work the network has already piloted with its own resources.</p>
+      </div>
+      <div class="progs">
+        {fundable.map((f) => (
+          <article id={f.slug}>
+            <h3>{f.title}</h3>
+            <p class="problem">{f.problem}</p>
+            <div class="cols">
+              <div>
+                <h4>What we would do</h4>
+                <ul>{f.activities.map((a) => <li>{a}</li>)}</ul>
+              </div>
+              <div>
+                <h4>What would change</h4>
+                <ul>{f.outcomes.map((o) => <li>{o}</li>)}</ul>
+              </div>
+            </div>
+            <p class="pilot">{f.pilot}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="w-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="w-title">Ways to work with us</h2>
+      </div>
+      <ul class="ways">{ways.map((w) => <li><h3>{w.title}</h3><p>{w.body}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="d-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="d-title">For due diligence</h2>
+        <p>These documents are available on request from the secretariat.</p>
+        <ul class="docs">{docs.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Current support</h2>
+        <ul class="docs">{currentSupport.map((s) => <li>{s}</li>)}</ul>
+        {org.legalStatus && <p class="legal">{org.legalStatus}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--umber contact" aria-labelledby="c-title">
+    <div class="wrap two">
+      <h2 id="c-title">Start a conversation</h2>
+      <div>
+        <p>Tell us which programme interests you and what your organisation funds. We will reply with a short concept note for discussion.</p>
+        <p class="btns">
+          {org.email && <a class="button" href={`mailto:${org.email}`}>Email {org.email}</a>}
+          <a class="button" href={site.whatsapp} rel="noopener">Message the secretariat on WhatsApp</a>
+        </p>
+        <p class="small">Secretariat: {site.address.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro h1 { max-width: 14ch; }
+  .progs { display: grid; gap: 2rem; }
+  .progs article {
+    background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--sienna);
+    border-radius: 8px; padding: clamp(1.25rem, 3vw, 2rem); scroll-margin-top: 6rem;
+  }
+  .progs h3 { font-size: var(--step-3); margin-bottom: 0.6rem; }
+  .problem { font: italic 500 var(--step-1)/1.45 var(--serif); color: var(--umber); max-width: 70ch; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-block: 1rem; }
+  h4 { font: 700 1rem var(--sans); color: var(--sienna); margin: 0 0 0.5rem; }
+  .cols ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+  .pilot { margin: 0; padding-top: 0.9rem; border-top: 1px dashed var(--line); color: var(--muted); }
+
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 2rem; }
+  .ways li { border-top: 2px solid var(--sienna); padding-block: 1.1rem 1.4rem; }
+  .ways h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.4rem; }
+  .ways p { margin: 0; color: var(--muted); }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; }
+  .two h2 { font-size: var(--step-3); }
+  .docs { padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+  .legal { color: var(--muted); }
+
+  .contact .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  .small { font-size: 0.9375rem; opacity: 0.85; }
+
+  @media (max-width: 860px) {
+    .cols, .two, .contact .two { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+</style>

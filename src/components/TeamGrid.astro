@@ -9,6 +9,7 @@ import { src } from '../lib/media';
       <h3 class="notranslate" translate="no">{p.name}</h3>
       <p class="role">{p.role}</p>
       <p class="country">{p.country}</p>
+      {p.bio && <p class="bio">{p.bio}</p>}
       <p class="links">
         {p.links.map((l) => <a href={l.href} rel="noopener" target="_blank">{l.label}</a>)}
       </p>
@@ -26,5 +27,6 @@ import { src } from '../lib/media';
   h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.2rem; }
   .role { margin: 0; font-weight: 600; }
   .country { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.9375rem; }
+  .bio { margin: 0 0 0.7rem; font-size: 0.9375rem; color: var(--muted); line-height: 1.5; }
   .links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.9375rem; margin: 0; }
 </style>

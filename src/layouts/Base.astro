@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
-import { site, nav } from '../data/site';
+import { site, nav, navMore } from '../data/site';
 import { logoMark } from '../data/media';
 import { src } from '../lib/media';
 
@@ -50,10 +50,9 @@ const year = new Date().getFullYear();
           <details class="menu">
             <summary aria-label="Open menu">Menu</summary>
             <ul>
-              {nav.map((n) => (
+              {[...nav, ...navMore].map((n) => (
                 <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
               ))}
-              <li><a href="/contact/">Contact</a></li>
             </ul>
           </details>
         </div>
@@ -82,7 +81,7 @@ const year = new Date().getFullYear();
           <p><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a></p>
           <p><a href="/contact/">Contact and partnership</a></p>
           <ul class="f-links">
-            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            {[...nav, ...navMore].map((n) => <li><a href={n.href}>{n.label}</a></li>)}
           </ul>
         </div>
       </div>
@@ -107,7 +106,7 @@ const year = new Date().getFullYear();
       .brand { display: flex; align-items: center; flex: none; }
       .brand img { height: 52px; width: auto; }
       .nav { margin-left: auto; }
-      .nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+      .nav ul { display: flex; gap: 1.15rem; list-style: none; margin: 0; padding: 0; }
       .nav a { color: var(--ink); text-decoration: none; font-size: 0.9375rem; padding-block: 0.4rem; }
       .nav a:hover, .nav a[aria-current='page'] { color: var(--sienna); box-shadow: inset 0 -2px 0 var(--saffron); }
       .tools { display: flex; align-items: center; gap: 0.75rem; }
@@ -127,7 +126,7 @@ const year = new Date().getFullYear();
       .menu a { display: block; padding: 0.6rem 0.8rem; color: var(--ink); text-decoration: none; border-radius: 8px; }
       .menu a:hover, .menu a[aria-current='page'] { background: var(--sienna-light); color: var(--umber); }
 
-      @media (max-width: 980px) {
+      @media (max-width: 1180px) {
         .nav { display: none; }
         .tools { margin-left: auto; }
         .menu { display: block; }

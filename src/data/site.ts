@@ -11,15 +11,24 @@ export const site = {
   hours: 'Monday to Friday, 09:00 to 17:00 (UTC+7)',
 };
 
+/** Main menu, shown in the header on wide screens. */
 export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/why-silk-road/', label: 'Why Silk Road' },
+  { href: '/research/', label: 'Research' },
   { href: '/programs/', label: 'Programs' },
-  { href: '/partners/', label: 'Partners' },
+  { href: '/impact/', label: 'Impact' },
   { href: '/events/', label: 'Events' },
-  { href: '/resources/', label: 'Resources' },
+  { href: '/partners/', label: 'Partners' },
+  { href: '/work-with-us/', label: 'Work with us' },
+];
+
+/** Further pages, shown in the mobile menu and the footer. */
+export const navMore = [
   { href: '/team/', label: 'Team' },
+  { href: '/resources/', label: 'Resources' },
   { href: '/gallery/', label: 'Gallery' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 /** What the network actually does — taken from the old About page. */
@@ -51,6 +60,7 @@ export const team = [
     name: 'Mochammad Tanzil Multazam',
     role: 'Founder and Director',
     country: 'Indonesia',
+    bio: 'Associate Professor and Director of the Library, Universitas Muhammadiyah Sidoarjo. Elected to the Crossref Board of Directors for 2027–2029. Honorary Professor at Esil University and the A.K. Kussayinov Eurasian Humanities Institute.',
     photo: teamPhotos.tanzil,
     links: [
       { label: 'ORCID', href: 'https://orcid.org/0000-0002-6373-1199' },
@@ -62,6 +72,7 @@ export const team = [
     name: 'Arbain',
     role: 'Co-founder, International Relations',
     country: 'Indonesia',
+    bio: 'Professor at Universitas Widya Gama Mahakam, Samarinda, and Chair of Relawan Jurnal Indonesia.',
     photo: teamPhotos.arbain,
     links: [
       { label: 'ORCID', href: 'https://orcid.org/0000-0002-2517-4942' },
@@ -73,11 +84,13 @@ export const team = [
     name: 'Bobur Sobirov',
     role: 'Co-founder, International Relations',
     country: 'Uzbekistan',
+    bio: 'Advocate of research collaboration between Uzbekistan and Indonesia; co-author of the Samarkand and Java book series.',
     photo: teamPhotos.bobur,
     links: [
       { label: 'ORCID', href: 'https://orcid.org/0000-0002-7434-8996' },
       { label: 'Scopus', href: 'https://www.scopus.com/authid/detail.uri?authorId=57221666230' },
       { label: 'Google Scholar', href: 'https://scholar.google.es/citations?user=lyfb9BkAAAAJ' },
+      { label: 'Website', href: 'https://www.bobursobirov.uz/' },
     ],
   },
   {

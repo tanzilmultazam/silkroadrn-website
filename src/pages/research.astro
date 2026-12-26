@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { outputs } from '../data/org';
+import { commons } from '../data/media';
+import { src } from '../lib/media';
+
+const series = [
+  {
+    no: 'Book 1',
+    title: 'Samarkand and Java: roots of a connected history',
+    status: 'Completed',
+    body: 'Books, teachers and faith between Samarkand and Java: the Asmarakandhi manuscripts, the tradition of Ibrahim as-Samarqandi and the scholars of Central Asia read in Java’s pesantren.',
+  },
+  {
+    no: 'Book 2',
+    title: 'The modern link',
+    status: 'In planning',
+    body: 'Makkah as a meeting place of scholars from both regions, President Sukarno’s 1956 visit to the tomb of Imam al-Bukhari, and the relationship between Indonesia and Uzbekistan since independence.',
+  },
+  {
+    no: 'Book 3',
+    title: 'Rites of life and pilgrimage',
+    status: 'In planning',
+    body: 'Birth, marriage and death rites, and pilgrimage to the tombs of saints, compared between Samarkand and Java and graded by strength of evidence.',
+  },
+];
+
+const team = [
+  { name: 'Mochammad Tanzil Multazam', role: 'Research lead', aff: 'Universitas Muhammadiyah Sidoarjo; Silkroad Research Network', country: 'Indonesia' },
+  { name: 'Bobur Sobirov', role: 'Co-author, Book series', aff: 'Co-founder, Silkroad Research Network', country: 'Uzbekistan' },
+  { name: 'Arbain', role: 'Co-author, Book series', aff: 'Universitas Widya Gama Mahakam, Samarinda', country: 'Indonesia' },
+  { name: 'Nishanova Dildora Komiljanovna', role: 'Co-author, Book series', aff: 'Department of Social Sciences and Humanities, Oriental University, Tashkent', country: 'Uzbekistan' },
+  { name: 'Durdona Rasulova', role: 'Co-author, Book series and article', aff: 'Samarkand State Pedagogical Institute', country: 'Uzbekistan' },
+  { name: 'Muhlasin Amrullah', role: 'Co-author, article', aff: 'Universitas Muhammadiyah Sidoarjo', country: 'Indonesia' },
+  { name: 'Baurzhan Sarsekeyev', role: 'Co-author, article', aff: 'A.K. Kussayinov Eurasian Humanities Institute, Astana', country: 'Kazakhstan' },
+];
+
+const questions = [
+  'How did books, teachers, trade and diplomacy link Samarkand and Java, and through which intermediaries?',
+  'Which parts of this shared history are documented, which are carried by tradition, and which remain open?',
+  'What do research books in Uzbek, Kazakh and Russian, many not yet online, add to what is known in Indonesia?',
+];
+---
+<Base title="Research" description="The Samarkand and Java research programme of Silkroad Research Network: a three-volume book series, articles and a team from Indonesia, Uzbekistan and Kazakhstan.">
+  <header class="page-head wrap intro">
+    <h1>Research: Samarkand and Java</h1>
+    <p class="lede">
+      The network’s flagship research programme studies the centuries-old links between Central Asia and
+      Java. It is written by scholars from both regions, in conversation with sources in each other’s
+      languages.
+    </p>
+  </header>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <section class="band band--paper" aria-labelledby="q-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="q-title">The questions</h2>
+        <figure class="photo">
+          <img src={src(commons.shahiZinda)} alt={commons.shahiZinda.alt} loading="lazy" width="1600" height="1067" />
+          <figcaption>Shah-i-Zinda, Samarkand. Photo: {commons.shahiZinda.credit}, <a href={commons.shahiZinda.page} rel="noopener">{commons.shahiZinda.license}</a>.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <ol class="questions">{questions.map((q) => <li>{q}</li>)}</ol>
+        <p>
+          Every claim is graded by strength of evidence, from documented to open question, so that a shared
+          history becomes a reason to work together rather than a story told too confidently.
+          <a href="/why-silk-road/">See what the programme has found so far.</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="s-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="s-title">A three-volume book series</h2>
+        <p class="lede">Planned as a series so that each volume can be published, read and reviewed on its own. Titles are working titles.</p>
+      </div>
+      <ol class="series">
+        {series.map((b) => (
+          <li>
+            <p class="no">{b.no} <span class:list={['status', { done: b.status === 'Completed' }]}>{b.status}</span></p>
+            <h3>{b.title}</h3>
+            <p>{b.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="o-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="o-title">Outputs</h2>
+      </div>
+      <ul class="outputs">
+        {outputs.map((o) => (
+          <li>
+            <p class="kind">{o.kind}</p>
+            <div>
+              <h3>{o.href ? <a href={o.href} rel="noopener">{o.title}</a> : o.title}</h3>
+              <p>{o.detail}</p>
+            </div>
+            <p class="state">{o.status}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="t-title">The research team</h2>
+        <p class="lede">Historians, legal scholars, educators and librarians from Indonesia, Uzbekistan and Kazakhstan.</p>
+      </div>
+      <ul class="people">
+        {team.map((p) => (
+          <li>
+            <h3 class="notranslate" translate="no">{p.name}</h3>
+            <p class="r">{p.role}</p>
+            <p>{p.aff}, {p.country}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="f-title">
+    <div class="wrap two">
+      <h2 id="f-title">Funding and next steps</h2>
+      <div class="prose">
+        <p>
+          The research to date has been funded by Silkroad Research Network, Relawan Jurnal Indonesia and
+          Universitas Muhammadiyah Sidoarjo.
+        </p>
+        <p>
+          The next stage needs support for fieldwork in Samarkand, Bukhara and East Java, translation of
+          sources in Uzbek, Kazakh, Russian and Persian, a survey of Central Asian manuscripts held in Javanese
+          pesantren, and open access publication of all three volumes.
+        </p>
+        <p><a class="button" href="/work-with-us/#samarkand-java">Support this programme</a></p>
+      </div>
+    </div>
+  </section>
+
+  <JoinBand />
+</Base>
+
+<style>
+  .intro h1 { max-width: 18ch; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; align-items: start; }
+  .two h2 { font-size: var(--step-3); }
+  .photo { margin: 1.25rem 0 0; }
+  .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 6px solid var(--paper); box-shadow: 0 18px 40px -20px rgba(46, 28, 17, 0.5); }
+  .photo figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; font-style: italic; }
+
+  .questions { margin: 0 0 1.5rem; padding-left: 1.4rem; display: grid; gap: 0.9rem; }
+  .questions li { font: 500 var(--step-1)/1.4 var(--serif); color: var(--umber); padding-left: 0.3rem; }
+  .questions li::marker { color: var(--sienna); font-weight: 700; }
+
+  .series { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .series li { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--sienna); border-radius: 8px; padding: 1.5rem; }
+  .no { font: 700 0.9375rem var(--sans); color: var(--sienna); display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .status { font-size: 0.8125rem; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 999px; padding: 0.15rem 0.6rem; }
+  .status.done { color: #3f6b3a; background: #e3ecd9; border: 1.5px solid #3f6b3a; }
+  .series h3 { font-size: var(--step-2); font-weight: 700; margin-bottom: 0.5rem; }
+  .series p:last-child { margin: 0; color: var(--muted); }
+
+  .outputs { list-style: none; margin: 0; padding: 0; }
+  .outputs li { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 14rem; gap: 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); align-items: baseline; }
+  .kind { font-weight: 700; color: var(--sienna); margin: 0; }
+  .outputs h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.3rem; }
+  .outputs h3 a { color: var(--umber); }
+  .outputs li p { margin: 0; }
+  .state { color: var(--muted); font-size: 0.9375rem; }
+
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 2.5rem; }
+  .people li { border-top: 1px solid var(--line); padding-block: 1.1rem 1.3rem; }
+  .people h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.15rem; }
+  .people p { margin: 0; color: var(--muted); font-size: 1rem; }
+  .people .r { color: var(--sienna); font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .two, .series { grid-template-columns: 1fr; gap: 1.5rem; }
+    .outputs li { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+</style>

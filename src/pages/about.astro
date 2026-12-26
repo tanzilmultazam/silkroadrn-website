@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import JoinBand from '../components/JoinBand.astro';
 import { partnerCountries, programs } from '../data/site';
+import { org, currentSupport } from '../data/org';
 
 const principles = [
   { title: 'Knowledge travels with people', body: 'Partnerships begin with people meeting: camps, visits, joint workshops and co-authored papers, not memoranda that sit in a drawer.' },
@@ -11,9 +12,9 @@ const principles = [
 ];
 
 const research = [
-  { title: 'Samarkand and Java: a connected history', kind: 'Book in preparation', body: 'How books, teachers, faith, trade and diplomacy have linked Samarkand and Java, from the Asmarakandhi manuscripts to the twentieth century.' },
-  { title: 'Life-cycle rituals and material culture', kind: 'Article in preparation', body: 'A comparison of birth, marriage and death rites, bridal litters and the architecture of saints’ tombs in Samarkand and Java, graded by strength of evidence.' },
-  { title: 'Sources and fieldwork', kind: 'Planned', body: 'Work with historians and anthropologists from both regions on manuscripts and archives in Samarkand, Tashkent, Leiden and London, and on sites in Samarkand, Bukhara, Tuban, Gresik and Surabaya.' },
+  { title: 'Samarkand and Java: a connected history', kind: 'Book 1 completed', body: 'A three-volume series on how books, teachers, faith, trade and diplomacy have linked Samarkand and Java, written by scholars from both regions.' },
+  { title: 'Life-cycle rituals and material culture', kind: 'Preprint', body: 'A comparison of birth, marriage and death rites, bridal litters and the architecture of saints’ tombs in Samarkand and Java, graded by strength of evidence.' },
+  { title: 'Sources and fieldwork', kind: 'Next stage', body: 'Work with historians and anthropologists from both regions on manuscripts and archives in Samarkand, Tashkent, Leiden and London, and on sites in Samarkand, Bukhara, Tuban, Gresik and Surabaya.' },
 ];
 ---
 <Base title="About" description="Silkroad Research Network connects universities and scholars of Indonesia and Central Asia through publishing training, joint research and the shared history of Samarkand and Java.">
@@ -71,7 +72,7 @@ const research = [
               <div><dt>{r.title} <span class="kind">{r.kind}</span></dt><dd>{r.body}</dd></div>
             ))}
           </dl>
-          <p><a href="/why-silk-road/">What we have found so far</a></p>
+          <p><a href="/research/">About the research programme</a></p>
         </div>
       </div>
     </div>
@@ -85,6 +86,22 @@ const research = [
       <ul class="principles">
         {principles.map((p) => <li><h3>{p.title}</h3><p>{p.body}</p></li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="gov-title">
+    <div class="wrap two">
+      <h2 id="gov-title">Governance and accountability</h2>
+      <div>
+        <dl class="gov">
+          <div><dt>Mission</dt><dd>{org.mission}</dd></div>
+          <div><dt>Secretariat</dt><dd>Hosted by the {org.host}, which provides the office, staff time and core funding.</dd></div>
+          <div><dt>Leadership</dt><dd>A director and co-founders in Indonesia and Uzbekistan. <a href="/team/">Meet the team.</a></dd></div>
+          <div><dt>Current support</dt><dd><ul>{currentSupport.map((s) => <li>{s}</li>)}</ul></dd></div>
+          {org.legalStatus && <div><dt>Legal status</dt><dd>{org.legalStatus}</dd></div>}
+          <div><dt>Transparency</dt><dd>Activities are recorded on this site with dates, sources and links. Documents for due diligence are available on request. <a href="/impact/">See our track record.</a></dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -110,7 +127,13 @@ const research = [
   .principles h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.4rem; }
   .principles p { margin: 0; color: var(--muted); }
 
+  .gov { margin: 0; }
+  .gov > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; border-top: 1px solid var(--line); padding-block: 1rem; }
+  .gov dt { font-weight: 700; color: var(--sienna); }
+  .gov dd { margin: 0; }
+  .gov ul { margin: 0; padding-left: 1.1rem; }
   @media (max-width: 860px) {
+    .gov > div { grid-template-columns: 1fr; gap: 0.2rem; }
     .two, .cols { grid-template-columns: 1fr; gap: 1.5rem; }
   }
 </style>
